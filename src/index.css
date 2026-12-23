@@ -1,0 +1,574 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #fafcff;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Keep Leaflet controls neatly beneath sticky headers and dialogs */
+.leaflet-container {
+  z-index: 1;
+  font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+}
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 10;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================================
+   MediCare+ Design System — Unified across Public & Administrator
+   Palette:
+     Primary (Med Blue)    : #0077B6 (hover #006399, active #005280)
+     Secondary (Light Blue): #48CAE4
+     Tertiary (Pale Cyan)  : #90E0EF
+     Background            : #FAFCFF
+     Surface               : #FFFFFF
+     Tint / Hover          : #F0F7FF / #E0EFFF
+     Text Primary          : #0F172A
+     Text Secondary        : #475569
+     Border                : #E2E8F0
+     Input Border          : #CBD5E1
+     Success               : #059669
+     Warning               : #D97706
+     Error / Destructive   : #DC2626 (reserved strictly for errors/destructive)
+   ===================================================================== */
+@keyframes medicareFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes statusCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes statusChartReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.9) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes statusShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes statusToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.status-card-enter {
+  animation: statusCardPop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.status-chart-enter {
+  animation: statusChartReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+.status-toast-enter {
+  animation: statusToastIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.status-skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: statusShimmer 1.3s ease-in-out infinite;
+}
+
+.status-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.status-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.status-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+.admin-editorial {
+  font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  background-color: #fafcff;
+  color: #0f172a;
+}
+
+.admin-editorial h1,
+.admin-editorial h2,
+.admin-editorial h3,
+.admin-editorial h4 {
+  font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.admin-editorial .font-mono,
+.admin-editorial code,
+.admin-editorial pre {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.admin-editorial-main > * {
+  animation: medicareFadeIn 220ms ease-out both;
+}
+
+/* Harmonize all existing Admin panels to MediCare+ clinical blue palette */
+.admin-editorial .bg-\[\#ecf0f5\],
+.admin-editorial .bg-\[\#F6F5F2\],
+.admin-editorial .bg-\[\#f6f5f2\] {
+  background-color: #fafcff;
+}
+
+.admin-editorial .bg-\[\#FAF9F6\],
+.admin-editorial .bg-\[\#faf9f6\],
+.admin-editorial .bg-\[\#f9fafc\],
+.admin-editorial .bg-\[\#F4ECE1\],
+.admin-editorial .bg-\[\#EEF0F4\],
+.admin-editorial .bg-\[\#F2F2F2\] {
+  background-color: #f0f7ff;
+}
+
+.admin-editorial .bg-\[\#304B8E\],
+.admin-editorial .bg-\[\#304b8e\],
+.admin-editorial .bg-\[\#605ca8\],
+.admin-editorial .bg-\[\#555299\],
+.admin-editorial .bg-\[\#3c8dbc\],
+.admin-editorial .bg-\[\#0073b7\],
+.admin-editorial .bg-\[\#00c0ef\],
+.admin-editorial .bg-\[\#0f1f40\],
+.admin-editorial .bg-\[\#0F0F0F\] {
+  background-color: #0077b6;
+  color: #ffffff;
+}
+
+.admin-editorial .hover\:bg-\[\#23376B\]:hover,
+.admin-editorial .hover\:bg-\[\#23376b\]:hover,
+.admin-editorial .hover\:bg-\[\#555299\]:hover,
+.admin-editorial .hover\:bg-\[\#4b4888\]:hover,
+.admin-editorial .hover\:bg-\[\#357ca5\]:hover,
+.admin-editorial .hover\:bg-\[\#367fa9\]:hover,
+.admin-editorial .hover\:bg-\[\#272727\]:hover {
+  background-color: #006399;
+}
+
+.admin-editorial .bg-\[\#00a65a\],
+.admin-editorial .bg-\[\#6B8E23\],
+.admin-editorial .bg-\[\#2BA640\] {
+  background-color: #059669;
+  color: #ffffff;
+}
+.admin-editorial .hover\:bg-\[\#008d4c\]:hover,
+.admin-editorial .hover\:bg-\[\#55721b\]:hover,
+.admin-editorial .hover\:bg-\[\#228a34\]:hover {
+  background-color: #047857;
+}
+
+.admin-editorial .bg-\[\#dd4b39\],
+.admin-editorial .bg-\[\#d81b60\],
+.admin-editorial .bg-\[\#8B0000\],
+.admin-editorial .bg-\[\#FF0000\] {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+.admin-editorial .hover\:bg-\[\#c23321\]:hover,
+.admin-editorial .hover\:bg-\[\#b81651\]:hover,
+.admin-editorial .hover\:bg-\[\#6d0000\]:hover,
+.admin-editorial .hover\:bg-\[\#CC0000\]:hover {
+  background-color: #b91c1c;
+}
+
+.admin-editorial .bg-\[\#f39c12\],
+.admin-editorial .bg-\[\#CC7722\],
+.admin-editorial .bg-\[\#FB8C00\] {
+  background-color: #d97706;
+  color: #ffffff;
+}
+.admin-editorial .hover\:bg-\[\#e08e0b\]:hover,
+.admin-editorial .hover\:bg-\[\#d68910\]:hover,
+.admin-editorial .hover\:bg-\[\#a85f19\]:hover,
+.admin-editorial .hover\:bg-\[\#e07b00\]:hover {
+  background-color: #b45309;
+}
+
+.admin-editorial .bg-\[\#cfd4da\] {
+  background-color: #f0f7ff;
+  color: #0f172a;
+}
+
+.admin-editorial .border-\[\#d2d6de\],
+.admin-editorial .border-\[\#E0E0E0\],
+.admin-editorial .border-\[\#e0e0e0\],
+.admin-editorial .border-\[\#E5E5E5\],
+.admin-editorial .border-slate-200 {
+  border-color: #e2e8f0;
+}
+
+.admin-editorial .border-t-\[\#3c8dbc\],
+.admin-editorial .border-t-\[\#00c0ef\],
+.admin-editorial .border-t-\[\#304B8E\],
+.admin-editorial .border-t-\[\#304b8e\] {
+  border-top-color: #0077b6;
+}
+
+.admin-editorial .border-b-\[\#3c8dbc\],
+.admin-editorial .border-b-\[\#304B8E\] {
+  border-bottom-color: #0077b6;
+}
+
+.admin-editorial .text-\[\#3c8dbc\],
+.admin-editorial .text-\[\#304B8E\],
+.admin-editorial .text-\[\#304b8e\],
+.admin-editorial .text-\[\#065FD4\],
+.admin-editorial .hover\:text-\[\#605ca8\]:hover {
+  color: #0077b6;
+}
+
+.admin-editorial .text-\[\#2C3E50\],
+.admin-editorial .text-\[\#2C3E50\]\/75,
+.admin-editorial .text-\[\#2C3E50\]\/70,
+.admin-editorial .text-\[\#2C3E50\]\/80,
+.admin-editorial .text-\[\#2C3E50\]\/60,
+.admin-editorial .text-\[\#606060\] {
+  color: #475569;
+}
+
+.admin-editorial .text-\[\#1A252F\],
+.admin-editorial .text-\[\#0F0F0F\] {
+  color: #0f172a;
+}
+
+.admin-editorial .text-\[\#00a65a\],
+.admin-editorial .text-\[\#6B8E23\],
+.admin-editorial .text-\[\#3F5712\],
+.admin-editorial .text-\[\#2BA640\] {
+  color: #059669;
+}
+
+.admin-editorial .text-\[\#8B0000\],
+.admin-editorial .text-\[\#CC0000\],
+.admin-editorial .text-\[\#FF0000\] {
+  color: #dc2626;
+}
+
+.admin-editorial .hover\:text-\[\#8B0000\]:hover,
+.admin-editorial .hover\:text-\[\#FF0000\]:hover {
+  color: #b91c1c;
+}
+
+.admin-editorial .text-\[\#CC7722\],
+.admin-editorial .text-\[\#7A4411\],
+.admin-editorial .text-\[\#FB8C00\] {
+  color: #d97706;
+}
+
+.admin-editorial .focus\:border-\[\#3c8dbc\]:focus,
+.admin-editorial .focus\:border-\[\#00c0ef\]:focus,
+.admin-editorial .focus\:border-\[\#6B8E23\]:focus,
+.admin-editorial .focus\:border-\[\#065FD4\]:focus {
+  border-color: #0077b6;
+  outline: none;
+  box-shadow: 0 0 0 2px #fafcff, 0 0 0 4px #0077b6;
+}
+
+.admin-editorial .rounded-sm {
+  border-radius: 0.625rem;
+}
+
+.admin-editorial .rounded-none {
+  border-radius: 0.5rem;
+}
+
+/* Modern unified card polish across all feature panels */
+.admin-editorial main section.bg-white,
+.admin-editorial main section.bg-\[\#FFFFFF\],
+.admin-editorial main > div.bg-white,
+.admin-editorial main > div.bg-\[\#FFFFFF\] {
+  border-radius: 0.75rem;
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+/* Refine thick legacy AdminLTE 3px top accent stripes into sleek 2px modern accents */
+.admin-editorial .border-t-\[3px\] {
+  border-top-width: 2px;
+}
+
+/* Modern smooth buttons inside admin panels */
+.admin-editorial button {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.admin-editorial button:focus-visible,
+.admin-editorial a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fafcff, 0 0 0 4px #0077b6;
+}
+
+.admin-editorial input[type="text"],
+.admin-editorial input[type="email"],
+.admin-editorial input[type="password"],
+.admin-editorial input[type="number"],
+.admin-editorial input[type="date"],
+.admin-editorial input[type="search"],
+.admin-editorial input[type="tel"],
+.admin-editorial input[type="url"],
+.admin-editorial select,
+.admin-editorial textarea {
+  border-color: #cbd5e1;
+  border-radius: 0.5rem;
+  color: #0f172a;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.admin-editorial input:disabled,
+.admin-editorial select:disabled,
+.admin-editorial textarea:disabled {
+  background-color: #f8fafc;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Modern crisp data tables with tabular figures across all modules */
+.admin-editorial table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-editorial table thead th {
+  font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #475569;
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.admin-editorial table tbody td {
+  border-color: #eef2f6;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-editorial table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.admin-editorial table tbody tr:hover {
+  background-color: #f0f7ff;
+}
+
+/* Clean subtle scrollbar for wide horizontal data tables */
+.admin-editorial .overflow-x-auto::-webkit-scrollbar {
+  height: 7px;
+}
+.admin-editorial .overflow-x-auto::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 9999px;
+}
+.admin-editorial .overflow-x-auto::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.admin-editorial .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Harmonize legacy status/highlight table colors to modern calm palette */
+.admin-editorial .bg-\[\#337ab7\] {
+  background-color: #0077b6;
+  color: #ffffff;
+}
+.admin-editorial .bg-\[\#f9fafc\],
+.admin-editorial .bg-\[\#f4f4f4\] {
+  background-color: #f8fafc;
+}
+
+.admin-editorial .shadow-\[0_2px_12px_rgba\(0\,0\,0\,0\.06\)\],
+.admin-editorial .shadow-\[0_1px_1px_rgba\(0\,0\,0\,0\.06\)\],
+.admin-editorial .shadow-\[0_1px_1px_rgba\(0\,0\,0\,0\.04\)\],
+.admin-editorial .shadow-sm {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+/* =====================================================================
+   Public Portal Dynamic Appearance (Controlled via Admin Web -> Tampilan)
+   ===================================================================== */
+@keyframes webTickerScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.public-themed {
+  background-color: var(--web-bg, #fafcff);
+  font-family: var(--web-font, "Open Sans", ui-sans-serif, system-ui, sans-serif);
+}
+
+.public-themed header,
+.public-themed nav[aria-label="Navigasi utama"],
+.public-themed footer {
+  background-color: var(--web-surface, #ffffff);
+}
+
+.public-themed h1,
+.public-themed h2,
+.public-themed h3,
+.public-themed h4 {
+  font-family: var(--web-font, "Figtree", ui-sans-serif, system-ui, sans-serif);
+}
+
+.public-themed .bg-\[\#0077B6\],
+.public-themed .bg-\[\#0077b6\] {
+  background-color: var(--web-primary, #0077b6);
+}
+
+.public-themed .text-\[\#0077B6\],
+.public-themed .text-\[\#0077b6\] {
+  color: var(--web-primary, #0077b6);
+}
+
+.public-themed .border-\[\#0077B6\],
+.public-themed .border-\[\#0077b6\] {
+  border-color: var(--web-primary, #0077b6);
+}
+
+.public-themed .bg-\[\#48CAE4\] {
+  background-color: var(--web-accent, #48cae4);
+}
+
+.public-themed main section.rounded-lg,
+.public-themed main article.rounded-lg {
+  background-color: var(--web-surface, #ffffff);
+  border-radius: var(--web-radius, 10px);
+}
+
+/* =====================================================================
+   Clean Print Layout — Dokumen Kesepakatan Kerjasama (No Browser Chrome)
+   ===================================================================== */
+#kerjasama-print-portal {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body > #root {
+    display: none !important;
+  }
+
+  #kerjasama-print-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 18mm 20mm !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    font-size: 11.5pt !important;
+    line-height: 1.6 !important;
+  }
+
+  #kerjasama-print-portal * {
+    color: #111827 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .kerjasama-print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

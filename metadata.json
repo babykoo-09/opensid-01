@@ -1,0 +1,6 @@
+{
+  "name": "OpenSID Web — Website Resmi Desa",
+  "description": "Implementasi ulang halaman publik, widget, portal admin (/siteman), dan layanan mandiri OpenSID dengan tampilan bersih dan responsif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
